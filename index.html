@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文玩核桃图鉴 ｜ 狮子头 · 官帽 · 公子帽 · 鸡心 · 虎头 品种详解</title>
+<meta name="description" content="文玩核桃品种图鉴：狮子头、官帽、公子帽、鸡心、虎头五大麻核桃名核，以及楸子、铁核桃、灯笼三大山核桃，逐一记录产地、桩型、纹路、底部脐形、走色与盘玩建议。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-seal" aria-hidden="true">核桃</span>
+    <span class="brand-text">
+      <strong>文玩核桃图鉴</strong>
+      <small>掌上日月 · 一核一世界</small>
+    </span>
+  </a>
+  <nav class="topnav" aria-label="页面导航">
+    <a href="#categories">分类总览</a>
+    <a href="#atlas">品种图鉴</a>
+    <a href="#tips">盘玩入门</a>
+  </nav>
+  <label class="searchbox">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input id="searchInput" type="search" placeholder="搜品种、产地、纹路…" aria-label="搜索品种">
+  </label>
+</header>
+
+<main id="top">
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-kicker">麻核桃 · 楸子 · 铁核桃 · 灯笼核桃</p>
+      <h1>文玩核桃图鉴</h1>
+      <p class="hero-desc">
+        从<strong>四大名核</strong>狮子头、官帽、公子帽、鸡心，到虎头与三大山核桃，
+        逐一记录每个品种的<em>产地、桩型、纹路、底部脐形、走色与盘玩要点</em>，
+        按大系分类展示，方便对比与入门。
+      </p>
+      <div class="hero-stats" aria-label="图鉴统计">
+        <div class="stat"><b id="statTotal">16</b><span>个品种</span></div>
+        <div class="stat"><b>6</b><span>大分类</span></div>
+        <div class="stat"><b>4</b><span>大传统名核</span></div>
+        <div class="stat"><b>3</b><span>大山核桃系</span></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#atlas">开始浏览图鉴</a>
+        <a class="btn btn-ghost" href="#tips">先看盘玩入门</a>
+      </div>
+    </div>
+    <div class="hero-stamp" aria-hidden="true">
+      <span>文</span><span>玩</span><span>雅</span><span>趣</span>
+    </div>
+  </section>
+
+  <!-- 分类总览 -->
+  <section class="section" id="categories">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">CATEGORIES</p>
+        <h2>分类总览</h2>
+      </div>
+      <p class="section-desc">文玩核桃大体分麻核桃、楸子、铁核桃、灯笼核桃；其中麻核桃按器型又分五大类。点任意一类即可筛选下方图鉴。</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <!-- 图鉴 -->
+  <section class="section" id="atlas">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">ATLAS</p>
+        <h2>品种图鉴</h2>
+      </div>
+      <p class="section-desc">点卡片查看完整档案：核心特征、四维档案（纹路 · 底脐 · 走色 · 尺寸）与盘玩避坑提示。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" id="filterChips" role="tablist" aria-label="按分类筛选"></div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </div>
+
+    <div id="atlasBody"></div>
+    <p class="empty-tip" id="emptyTip" hidden>没有找到匹配的品种，换个关键词试试，或点「全部」查看所有品种～</p>
+  </section>
+
+  <!-- 盘玩入门 -->
+  <section class="section" id="tips">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">BASICS</p>
+        <h2>盘玩入门 · 四步走</h2>
+      </div>
+      <p class="section-desc">选、打底、盘刷、养护，新手照着这四步走，少交学费。</p>
+    </div>
+    <div class="tip-grid" id="tipGrid"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-seal" aria-hidden="true">一核一世界</div>
+  <p>本页为文玩核桃科普图鉴：品种特征整理自公开资料，<strong>配图为 AI 绘制的示意图</strong>，仅作器型、纹路风格参考，并非实物照片；内容仅供入门参考，不构成交易与投资建议。</p>
+  <p class="foot-small">文玩核桃图鉴 · 分类展示 · 持续补充</p>
+</footer>
+
+<!-- 详情弹层 -->
+<div class="modal" id="detailModal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <article class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="detailName">
+    <button class="modal-close" type="button" data-close="1" aria-label="关闭">×</button>
+    <div class="modal-media">
+      <img id="detailImg" src="" alt="">
+      <span class="media-note">示意图 · AI 绘制</span>
+      <div class="modal-nav">
+        <button type="button" class="nav-btn" id="prevBtn" aria-label="上一个品种">← 上一个</button>
+        <button type="button" class="nav-btn" id="nextBtn" aria-label="下一个品种">下一个 →</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="detail-head">
+        <span class="badge" id="detailBadge"></span>
+        <span class="detail-alias" id="detailAlias"></span>
+      </div>
+      <h3 id="detailName"></h3>
+      <p class="detail-tagline" id="detailTagline"></p>
+      <div class="tag-row" id="detailTags"></div>
+
+      <dl class="detail-basics">
+        <div><dt>产地</dt><dd id="detailOrigin"></dd></div>
+        <div><dt>桩型</dt><dd id="detailShape"></dd></div>
+      </dl>
+
+      <h4 class="detail-sub">核心特征</h4>
+      <ul class="feature-list" id="detailFeatures"></ul>
+
+      <h4 class="detail-sub">四维档案</h4>
+      <div class="profile-grid" id="detailProfile"></div>
+
+      <div class="note-block play-block">
+        <h4>盘玩建议</h4>
+        <p id="detailPlay"></p>
+      </div>
+      <div class="note-block caution-block">
+        <h4>鉴别 · 避坑</h4>
+        <p id="detailCaution"></p>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
