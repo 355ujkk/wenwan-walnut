@@ -36,7 +36,7 @@ wenwan-walnut/
 ├── style.css      样式（胡桃木深棕 + 宣纸米白国风配色）
 ├── data.js        品种数据（分类、品种档案、盘玩四步）
 ├── app.js         交互逻辑（筛选、搜索、详情弹层）
-├── assets/        16 张品种示意图（jpg）
+├── *.jpg          16 张品种示意图（与 index.html 同目录）
 └── README.md
 ```
 
