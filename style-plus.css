@@ -1,0 +1,63 @@
+/* 分类说明 / 大系标签 等补充样式（在 style.css 之后加载） */
+
+/* ---------------- 分类说明 / 大系标签 ---------------- */
+.cat-family {
+  align-self: flex-start;
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 1px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--gold);
+  background: rgba(185, 140, 79, .08);
+}
+.cat-family[hidden] { display: none; }
+.group-title .group-family {
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #fff5e6;
+  background: var(--gold);
+  padding: 2px 8px;
+  border-radius: 2px;
+  margin-right: 4px;
+  flex: none;
+}
+
+.taxonomy {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: 4px;
+  background: rgba(185, 140, 79, .06);
+}
+.taxonomy h3 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--walnut);
+}
+.tax-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.tax-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.tax-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.tax-list b { color: var(--walnut); font-weight: 600; margin-right: 8px; }
