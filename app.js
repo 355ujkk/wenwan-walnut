@@ -32,6 +32,11 @@
     btn.className = 'cat-card' + (state.cat === c.id ? ' is-active' : '');
     btn.dataset.cat = c.id;
 
+    var fam = document.createElement('span');
+    fam.className = 'cat-family';
+    fam.textContent = c.family || '';
+    if (!c.family) fam.hidden = true;
+
     var num = document.createElement('span');
     num.className = 'cat-num';
     num.innerHTML = '<span>' + c.num + '</span><small> 种</small>';
@@ -47,6 +52,7 @@
     desc.className = 'cat-desc';
     desc.textContent = c.desc || '';
 
+    btn.appendChild(fam);
     btn.appendChild(num);
     btn.appendChild(h3);
     btn.appendChild(sub);
@@ -100,7 +106,7 @@
       (w.features || []).join(' '),
       Object.keys(w.profile || {}).map(function (k) { return k + ' ' + w.profile[k]; }).join(' '),
       w.play || '', w.caution || '',
-      catById[w.category] ? catById[w.category].name : ''
+      catById[w.category] ? catById[w.category].name + ' ' + (catById[w.category].family || '') + ' ' + (catById[w.category].subtitle || '') : ''
     ].join(' ').toLowerCase();
   }
 
@@ -148,6 +154,12 @@
 
       var title = document.createElement('h3');
       title.className = 'group-title';
+      if (c.family) {
+        var famTag = document.createElement('em');
+        famTag.className = 'group-family';
+        famTag.textContent = c.family;
+        title.appendChild(famTag);
+      }
       var titleText = document.createElement('span');
       titleText.textContent = c.name;
       var line = document.createElement('span');
@@ -257,7 +269,7 @@
     $('#detailImg').src = w.image;
     $('#detailImg').alt = w.name + '（示意图）';
 
-    $('#detailBadge').textContent = c ? c.name : '';
+    $('#detailBadge').textContent = c ? (c.family ? c.family + ' · ' + c.name : c.name) : '';
     $('#detailAlias').textContent = w.alias ? '又名：' + w.alias : '';
     $('#detailName').textContent = w.name;
     $('#detailTagline').textContent = w.tagline;
