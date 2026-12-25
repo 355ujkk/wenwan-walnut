@@ -213,7 +213,7 @@ WALNUTS.push(
     category: 'hutou',
     tagline: '个头偏小、粗纹小尖，皮质发红走色深',
     image: 'huangyaguan-hutou.jpg',
-    origin: '天洑蓟县黄崖关一带',
+    origin: '天津蓟县黄崖关一带',
     shape: '高桩虎头 · 小尖 · 粗纹',
     tags: ['粗纹', '小尖', '皮质发红', '少见'],
     features: [
