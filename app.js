@@ -16,6 +16,17 @@
   CATEGORIES.forEach(function (c) { catById[c.id] = c; });
 
   /* ---------------- 分类总览 ---------------- */
+  /* 跳转到图鉴区，并写入可分享的深链接（#cat-xxx）；replaceState 不会触发页面跳动 */
+  function gotoAtlas(hash) {
+    var atlas = $('#atlas');
+    if (!atlas) return;
+    if (hash) {
+      if (history.replaceState) history.replaceState(null, '', hash);
+      else location.hash = hash.slice(1);
+    }
+    atlas.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function renderCatOverview() {
     var grid = $('#catGrid');
     grid.innerHTML = '';
@@ -58,14 +69,11 @@
     btn.appendChild(sub);
     btn.appendChild(desc);
 
+    btn.setAttribute('aria-label', '查看 ' + c.name + ' 分类的品种图鉴');
     btn.addEventListener('click', function () {
       state.cat = c.id;
       renderAll();
-      // 切换到图鉴区，方便查看结果
-      var atlas = $('#atlas');
-      if (atlas && window.scrollY > atlas.offsetTop - 80) {
-        atlas.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      gotoAtlas('#cat-' + c.id);
     });
     return btn;
   }
@@ -93,6 +101,7 @@
       b.addEventListener('click', function () {
         state.cat = it.id;
         renderAll();
+        if (history.replaceState) history.replaceState(null, '', it.id === 'all' ? '#atlas' : '#cat-' + it.id);
       });
       box.appendChild(b);
     });
@@ -459,9 +468,14 @@
     renderAll();
 
     // 支持直接定位某个品种：index.html#walnut-baishizi
+    // 支持直达某个分类的图鉴分组：index.html#cat-guanmao
     var hash = location.hash || '';
     if (hash.indexOf('#walnut-') === 0) {
       openDetail(hash.slice(8));
+    } else if (hash.indexOf('#cat-') === 0 && catById[hash.slice(5)]) {
+      state.cat = hash.slice(5);
+      renderAll();
+      setTimeout(function () { gotoAtlas(''); }, 60);
     }
 
     var input = $('#searchInput');
