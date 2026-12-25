@@ -36,6 +36,11 @@ WALNUTS.push(
     category: 'gongzimao',
     tagline: '原树绝迹的经典相公帽，兜底宽边、心形端庄',
     image: 'laokuan-gongzimao.jpg',
+    gallery: [
+      { src: 'laokuan-gongzimao.jpg', label: '总览', caption: '老款公子帽 · 总览：涞水公子帽 / 杨家坪公子帽（示意图）' },
+      { src: 'laokuan-laishui.jpg', label: '涞水', caption: '涞水公子帽：形状周正、宽边矮桩、纹路较浅、肚子不大' },
+      { src: 'laokuan-yangjiaping.jpg', label: '杨家坪', caption: '杨家坪公子帽：大宽边、不规则五边形，外型硬朗、纹路深贯到底' }
+    ],
     origin: '北京门头沟与天津蓟县两棵老树（原树已消亡），现河北涞水、杨家坪有二代嫁接',
     shape: '矮桩 · 宽边大耳 · 兜底',
     tags: ['老款', '兜底', '心形', '原树绝迹'],
@@ -186,6 +191,12 @@ WALNUTS.push(
     category: 'other',
     tagline: '纺锤形瘦长多棱，皮浅纹深、轻巧好玩',
     image: 'qiuzi.jpg',
+    gallery: [
+      { src: 'qiuzi.jpg', label: '总览', caption: '楸子核桃 · 总览：燕山楸子 / 东北楸子 / 八棱楸子（示意图）' },
+      { src: 'qiuzi-yanshan.jpg', label: '燕山楸子', caption: '燕山楸子：个头偏小、皮质优于东北产，纹路深、皮色浅褐' },
+      { src: 'qiuzi-dongbei.jpg', label: '东北楸子', caption: '东北楸子：产量最大，个头偏大、纺锤形瘦长、壳薄手感轻' },
+      { src: 'qiuzi-baleng.jpg', label: '八棱楸子', caption: '八棱楸子：常见八条棱线贯通到底，棱角分明、多棱为贵' }
+    ],
     origin: '主要产自东北，燕山等地亦有；东北产量多',
     shape: '纺锤形 · 长尖 · 多棱',
     tags: ['纺锤形', '八棱', '手感轻', '异型珍贵'],
@@ -236,6 +247,12 @@ WALNUTS.push(
     category: 'other',
     tagline: '西北秦岭的小个子，浑身带刺像灯笼',
     image: 'denglong.jpg',
+    gallery: [
+      { src: 'denglong.jpg', label: '总览', caption: '灯笼核桃 · 总览：秋子灯笼 / 狮子头灯笼 / 八棱灯笼（示意图）' },
+      { src: 'denglong-qiuzi.jpg', label: '秋子灯笼', caption: '秋子灯笼：多出自楸子，个小圆鼓、刺纹尖密，上手扎手' },
+      { src: 'denglong-shizitou.jpg', label: '狮子头灯笼', caption: '狮子头灯笼：少数出自狮子头类，边棱厚实、刺纹较钝、皮质更好' },
+      { src: 'denglong-baleng.jpg', label: '八棱灯笼', caption: '八棱灯笼：常见五、六、八道棱，棱线放射贯通到底，适合观赏收集' }
+    ],
     origin: '西北秦岭一带',
     shape: '小个头 · 多刺 · 近圆形',
     tags: ['多刺', '个小', '观赏性', '西北'],
