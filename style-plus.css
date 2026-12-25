@@ -61,3 +61,9 @@
   background: var(--gold);
 }
 .tax-list b { color: var(--walnut); font-weight: 600; margin-right: 8px; }
+
+/* 详情弹层示意图：完整显示（style.css 里原来是 object-fit: cover，会裁切只看到局部） */
+.modal-media img {
+  object-fit: contain;
+  object-position: center;
+}
