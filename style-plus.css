@@ -67,3 +67,66 @@
   object-fit: contain;
   object-position: center;
 }
+
+/* 桌面端双栏布局：固定弹层高度，让示意图、图集栏、上一个/下一个都能放下 */
+@media (min-width: 901px) {
+  .modal-panel { height: min(90vh, 780px); }
+  .modal-media { overflow: hidden; min-height: 0; }
+  .modal-body { min-height: 0; }
+  .modal-media img { flex: 1 1 0; height: auto; min-height: 0; }
+  .gallery-bar, .modal-nav { flex: none; }
+}
+
+/* 详情弹层 · 多图切换（异形核桃等） */
+.gallery-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px 4px;
+  background: rgba(0, 0, 0, .25);
+}
+.gallery-bar[hidden] { display: none; }
+.gallery-thumbs { display: flex; flex-wrap: wrap; gap: 6px; }
+.gallery-tab {
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #f0dcb8;
+  background: rgba(185, 140, 79, .16);
+  border: 1px solid rgba(185, 140, 79, .4);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background .2s;
+}
+.gallery-tab:hover { background: rgba(185, 140, 79, .32); }
+.gallery-tab.is-active {
+  color: #fff6e6;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.gallery-caption {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(240, 220, 184, .78);
+}
+.modal-media img.is-gallery { cursor: pointer; }
+.gallery-hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 8px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #ffe9c4;
+  background: rgba(178, 58, 43, .88);
+  border-radius: 3px;
+}
+
+/* 窄屏单栏布局：style.css 里 .modal-media 的 min-height:100% 会让媒体区高度塌成 0，这里改回 auto */
+@media (max-width: 900px) {
+  .modal-media { min-height: auto; }
+  .modal-media img { flex: none; height: auto; max-height: 280px; min-height: 200px; }
+}

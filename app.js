@@ -215,6 +215,12 @@
 
     media.appendChild(img);
     media.appendChild(badge);
+    if (w.gallery && w.gallery.length > 1) {
+      var gh = document.createElement('span');
+      gh.className = 'gallery-hint';
+      gh.textContent = w.gallery.length + ' 图 · 可切换';
+      media.appendChild(gh);
+    }
 
     var body = document.createElement('div');
     body.className = 'card-body';
@@ -262,12 +268,55 @@
 
   /* ---------------- 详情弹层 ---------------- */
   var modal, lastFocus = null;
+  var gallery = [];        // 当前品种的图集（无 gallery 时退化为单图）
+  var galleryIndex = 0;
+
+  /* 切换图集里的第 i 张 */
+  function showGallery(i, w) {
+    if (!gallery.length) return;
+    galleryIndex = (i + gallery.length) % gallery.length;
+    var g = gallery[galleryIndex];
+    var img = $('#detailImg');
+    img.src = g.src;
+    img.alt = (w ? w.name : '') + '（示意图）' + (g.label && g.label !== '总览' ? ' · ' + g.label : '');
+    img.classList.toggle('is-gallery', gallery.length > 1);
+    img.title = gallery.length > 1 ? '点击切换下一张' : '';
+
+    var thumbs = $('#detailGalleryThumbs');
+    Array.prototype.forEach.call(thumbs.children, function (b, idx) {
+      var on = idx === galleryIndex;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var cap = $('#detailGalleryCaption');
+    if (cap) cap.textContent = g.caption || '';
+  }
 
   function fillDetail(w) {
     var c = catById[w.category];
 
-    $('#detailImg').src = w.image;
-    $('#detailImg').alt = w.name + '（示意图）';
+    gallery = (w.gallery && w.gallery.length) ? w.gallery : [{ src: w.image, label: '', caption: '' }];
+    galleryIndex = 0;
+
+    var galBox = $('#detailGallery');
+    var thumbs = $('#detailGalleryThumbs');
+    thumbs.innerHTML = '';
+    if (gallery.length > 1) {
+      galBox.hidden = false;
+      gallery.forEach(function (g, gi) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gallery-tab';
+        b.textContent = g.label || ('图 ' + (gi + 1));
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', 'false');
+        b.addEventListener('click', function () { showGallery(gi, w); });
+        thumbs.appendChild(b);
+      });
+    } else {
+      galBox.hidden = true;
+    }
+    showGallery(0, w);
 
     $('#detailBadge').textContent = c ? (c.family ? c.family + ' · ' + c.name : c.name) : '';
     $('#detailAlias').textContent = w.alias ? '又名：' + w.alias : '';
@@ -362,6 +411,14 @@
     });
     $('#prevBtn').addEventListener('click', function () { stepDetail(-1); });
     $('#nextBtn').addEventListener('click', function () { stepDetail(1); });
+
+    // 多图品种：点击示意图切换到下一张
+    $('#detailImg').addEventListener('click', function () {
+      if (gallery.length > 1) {
+        var w = WALNUTS.find(function (x) { return x.id === currentId; });
+        showGallery(galleryIndex + 1, w);
+      }
+    });
 
     document.addEventListener('keydown', function (e) {
       if (modal.hidden) return;
