@@ -1,0 +1,13 @@
+name: probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try download
+        run: |
+          curl -sS -m 20 -o probe.jpg -w 'HTTP %{http_code}\n' "https://api-athena.xfinfr.com/connector/api/files/37adcf3b2c95981443663fa04bd70621.jpg" || echo curl-fail
+          ls -l probe.jpg
