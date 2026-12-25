@@ -1,0 +1,39 @@
+name: sync-cat-links
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download files
+        run: |
+          set -e
+          curl -fsSL -m 60 -o app.js "https://api-athena.xfinfr.com/connector/api/files/87542d66a25680bbdac669450d85862f.js"
+          curl -fsSL -m 60 -o README.md "https://api-athena.xfinfr.com/connector/api/files/ca2514d8167ecee38c7ce53ccc5a88a2.md"
+      - name: Verify hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          exp = {
+              'app.js': 'fb273ad1b7f7833db656e00d7e3a47ced3b35d02',
+              'README.md': 'e5f7beae6308aec1adb7180208bc3ce538476978',
+          }
+          for f, e in exp.items():
+              d = open(f, 'rb').read()
+              s = hashlib.sha1(b'blob %d\0' % len(d) + d).hexdigest()
+              print(f, len(d), s == e)
+              assert s == e, f
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "355ujkk"
+          git config user.email "146528707+355ujkk@users.noreply.github.com"
+          git add app.js README.md
+          git diff --cached --quiet && echo no-change || git commit -m "feat: 分类总览卡片直达对应图鉴分组（支持 #cat-xxx 深链接）"
+          git push
