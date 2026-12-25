@@ -1,0 +1,41 @@
+name: add-yixing-gallery
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download gallery images
+        run: |
+          set -e
+          curl -fsSL -m 60 -o yixing-sanleng.jpg "https://api-athena.xfinfr.com/connector/api/files/c95948a0e7014199384763a52b5fef8f.jpg"
+          curl -fsSL -m 60 -o yixing-sileng.jpg "https://api-athena.xfinfr.com/connector/api/files/aca75fe34d5426cbca5255ae9de7534d.jpg"
+          curl -fsSL -m 60 -o yixing-lianti.jpg "https://api-athena.xfinfr.com/connector/api/files/5e2bfb471e11f38b07a36e0214689252.jpg"
+      - name: Verify hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          exp = {
+              'yixing-sanleng.jpg': '23a55c9b62bcf4c95e2b7400f1ae1bba46950edf',
+              'yixing-sileng.jpg': '166890171809156b8fbeb03f8f536b60638ef415',
+              'yixing-lianti.jpg': '3ac5c6dc8c7c4770a534845a6396194d185a3997',
+          }
+          for f, e in exp.items():
+              d = open(f, 'rb').read()
+              s = hashlib.sha1(b'blob %d\0' % len(d) + d).hexdigest()
+              print(f, len(d), s == e)
+              assert s == e, f
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "355ujkk"
+          git config user.email "146528707+355ujkk@users.noreply.github.com"
+          git add yixing-sanleng.jpg yixing-sileng.jpg yixing-lianti.jpg
+          git diff --cached --quiet && echo no-change || git commit -m "feat: 异形核桃新增三棱 / 四棱 / 连体示意图（图集）"
+          git push
